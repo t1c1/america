@@ -4,6 +4,7 @@ import type { USFlagWithFireworksProps } from './types';
 
 /**
  * A clickable US flag that triggers a full-screen patriotic takeover animation.
+ * America 250 Edition - Celebrating 1776-2026
  *
  * @example
  * ```tsx
@@ -15,6 +16,10 @@ export const USFlagWithFireworks: React.FC<USFlagWithFireworksProps> = ({
   duration = 13000,
   onOpen,
   onClose: onCloseProp,
+  onComplete,
+  showAnniversary = true,
+  quote,
+  reducedMotion = false,
 }) => {
   const [showTakeover, setShowTakeover] = useState(false);
   const [stage, setStage] = useState(0);
@@ -36,6 +41,11 @@ export const USFlagWithFireworks: React.FC<USFlagWithFireworksProps> = ({
   useEffect(() => {
     if (!showTakeover) return;
 
+    // Fire onComplete just before auto-close
+    const completeTimer = setTimeout(() => {
+      onComplete?.();
+    }, duration - 500);
+
     // Auto-close after duration
     const closeTimer = setTimeout(handleClose, duration);
 
@@ -56,11 +66,26 @@ export const USFlagWithFireworks: React.FC<USFlagWithFireworksProps> = ({
     ];
 
     return () => {
+      clearTimeout(completeTimer);
       clearTimeout(closeTimer);
       clearInterval(countdownInterval);
       stageTimers.forEach(timer => clearTimeout(timer));
     };
-  }, [showTakeover, duration, handleClose]);
+  }, [showTakeover, duration, handleClose, onComplete]);
+
+  // Keyboard support - ESC to close
+  useEffect(() => {
+    if (!showTakeover) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showTakeover, handleClose]);
 
   return (
     <>
@@ -80,8 +105,8 @@ export const USFlagWithFireworks: React.FC<USFlagWithFireworksProps> = ({
         }}
         onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
         onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-        title="Click for a patriotic surprise!"
-        aria-label="Trigger patriotic animation"
+        title="Click for a patriotic surprise! 🇺🇸 America 250"
+        aria-label="Trigger patriotic America 250 celebration"
       >
         <span style={{ fontSize: '1.125rem' }}>🇺🇸</span>
       </button>
@@ -91,6 +116,9 @@ export const USFlagWithFireworks: React.FC<USFlagWithFireworksProps> = ({
           stage={stage}
           onClose={handleClose}
           timeRemaining={timeRemaining}
+          showAnniversary={showAnniversary}
+          quote={quote}
+          reducedMotion={reducedMotion}
         />
       )}
     </>

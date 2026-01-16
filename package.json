@@ -1,16 +1,27 @@
 {
   "name": "react-usa-takeover",
   "version": "1.0.0",
-  "description": "A patriotic full-screen USA takeover animation for React. Click the flag, witness freedom.",
+  "description": "America 250 Edition - A patriotic full-screen celebration for React. 1776-2026. Click the flag, witness freedom.",
   "main": "dist/index.js",
-  "module": "dist/index.esm.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
   "files": [
     "dist",
     "src"
   ],
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean && cp src/styles.css dist/",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "lint": "eslint src/",
     "prepublishOnly": "npm run build"
@@ -25,7 +36,15 @@
     "flag",
     "easter-egg",
     "takeover",
-    "freedom"
+    "freedom",
+    "america-250",
+    "semiquincentennial",
+    "1776",
+    "2026",
+    "independence",
+    "july-4th",
+    "accessible",
+    "wcag"
   ],
   "author": "BOMForge <engineering@bomforge.com>",
   "license": "MIT",
